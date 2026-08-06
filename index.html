@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<h1>Para enana ❤️</h1>
+
+<style>
+body{
+background:black;
+overflow:hidden;
+margin:0;
+font-family:Arial;
+}
+
+h1{
+color:white;
+text-align:center;
+margin-top:30px;
+}
+
+.mensaje{
+position:absolute;
+color:pink;
+font-size:25px;
+animation:subir 8s linear infinite;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+100%{
+transform:translateY(-100vh);
+opacity:1;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>❤️ Para Mi enana ❤️</h1>
+
+<script>
+
+let frases=[
+"❤️ Hola mi amor...",
+"Quería hacer algo especial para ti ❤️",
+"Porque tú eres muy especial para mí 🥹",
+"Gracias por llegar a mi vida 🌹",
+"Gracias por quedarte conmigo ❤️",
+"Gracias por creer en mí 💖",
+"Gracias por apoyarme cuando más lo necesito 🫂",
+"Desde que llegaste todo es diferente ✨",
+"Mi mundo es más bonito contigo 🌎",
+"Tu sonrisa alegra mis días 😊",
+"Tu voz me da tranquilidad ❤️",
+"Tu cariño me hace sentir afortunado 💕",
+"No importa dónde esté...",
+"Siempre termino pensando en ti ❤️",
+"Eres la primera persona en la que pienso al despertar ☀️",
+"Y la última antes de dormir 🌙",
+"Me haces muy feliz 🥹",
+"Más de lo que imaginas ❤️",
+"Contigo aprendí lo que significa amar 💖",
+"Quiero seguir creando recuerdos contigo 📸",
+"Quiero hacerte reír todos los días 😂",
+"Quiero abrazarte cuando estés triste 🤍",
+"Quiero celebrar tus logros contigo 🎉",
+"Quiero estar a tu lado en los momentos difíciles 🤝",
+"Y también en los más felices ❤️",
+"Me encanta tu forma de ser 🌸",
+"Me encanta tu sonrisa 😊",
+"Me encantan tus ojos 👀",
+"Me encanta escuchar tu voz 🎶",
+"Me encanta cuando me haces reír 😂",
+"Me encanta cuando me llamas ❤️",
+"Me encanta simplemente saber que existes 🌹",
+"Eres una persona increíble ✨",
+"Eres hermosa por dentro y por fuera 💕",
+"Eres mi lugar favorito ❤️",
+"Eres mi paz 🕊️",
+"Eres mi felicidad 🌷",
+"Eres mi princesa 👑",
+"Eres mi persona favorita 💖",
+"Gracias por ser tú ❤️",
+"Gracias por nunca rendirte 💪",
+"Gracias por compartir tu vida conmigo 🥹",
+"Prometo seguir esforzándome por hacerte feliz 💞",
+"Prometo cuidarte ❤️",
+"Prometo respetarte 🤍",
+"Prometo apoyarte siempre 🌹",
+"Prometo estar contigo en las buenas y en las malas 🤝",
+"Quiero que nunca olvides esto...",
+"Eres muy importante para mí ❤️",
+"Muchísimo ❤️",
+"Más de lo que estas palabras pueden explicar 🥹",
+"Y aunque este regalo sea sencillo...",
+"Cada línea fue escrita pensando en ti ❤️",
+"Porque te mereces cosas bonitas 🌸",
+"Porque te mereces sonreír 😊",
+"Porque te mereces todo lo bueno de este mundo 🌎",
+"Y porque simplemente...",
+"Te amo ❤️",
+"Te amo muchísimo ❤️",
+"Te amo con todo mi corazón ❤️",
+"Y siempre voy a elegirte a ti ❤️",
+"Gracias por existir 🌹",
+"Con mucho cariño...",
+"Para la niña más hermosa del mundo ❤️"
+];
+
+function crear(){
+
+let t=document.createElement("div");
+
+t.className="mensaje";
+
+t.innerHTML=frases[Math.floor(Math.random()*frases.length)];
+
+t.style.left=Math.random()*90+"%";
+
+document.body.appendChild(t);
+
+setTimeout(()=>{
+t.remove();
+},8000);
+
+}
+
+setInterval(crear,500);
+
+</script>
+
+</body>
+</html>
