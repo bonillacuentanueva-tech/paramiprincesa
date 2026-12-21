@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo que Claude puede hacer</title>
+<meta name="claude:search" content="Sitio web de presentación que muestra lo que Claude puede hacer: programar, diseñar, analizar datos, escribir, investigar y automatizar. Incluye demos interactivas que funcionan: un minijuego, una calculadora de ahorro con gráfica, un analizador de texto y un generador de paletas de color. Estilo póster ilustrado en verde profundo con acentos lima y coral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--deep:#00463c;--deep2:#003129;--lime:#e6f5c8;--coral:#ff6f59;--mint:#7fd8b5;
+--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#0f211d,#e8f2ee);--soft:light-dark(#f1f7f3,#12231f);
+--line:light-dark(#d5e4dc,#244039);--mute:light-dark(#4a615a,#9db7ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}
+button,input,textarea,select{font:inherit}
+button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px;padding-inline:max(5vw,16px)}
+nav b{font-family:"Inter Tight";font-size:19px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;opacity:.85}
+nav .scroll a:hover{background:#ffffff1a;opacity:1}
+
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.02em;padding-top:clamp(20px,5vw,72px)}
+.hero p{font-size:19px;max-width:34ch;margin-top:20px;color:var(--lime)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 clamp(28px,5vw,72px)}
+.hero .cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600}
+.hero .cta a:first-child{background:var(--lime);color:var(--deep2)}
+.hero .cta a:last-child{border:2px solid #ffffff66}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .cta{margin-bottom:8px}}
+
+.strip{background:var(--lime);color:var(--deep2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip div b{display:block;font-family:"Inter Tight";font-size:clamp(28px,3.4vw,42px)}
+.strip div span{font-size:15px}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.caps .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:40px}
+.caps .intro p{color:var(--mute);font-size:17px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;background:var(--line);border-radius:20px;overflow:hidden}
+.cap{background:var(--bg);padding:28px 26px 30px;display:grid;gap:12px;align-content:start}
+.cap svg{width:52px;height:52px}
+.cap p{color:var(--mute);font-size:15.5px}
+.cap ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.cap li{margin:3px 0}
+@media(max-width:700px){.caps .intro{grid-template-columns:1fr}}
+
+.demos{background:var(--soft)}
+.demos h2{margin-bottom:12px}
+.demos .lead{color:var(--mute);font-size:17px;margin-bottom:36px;max-width:60ch}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.demo{background:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;align-content:start;box-shadow:0 1px 0 var(--line),0 18px 40px -28px #00463c55}
+.demo .tag{font-size:14px;font-weight:600;color:light-dark(var(--deep),var(--mint))}
+.demo.wide{grid-column:1/-1}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}}
+
+.game{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:center}
+.game canvas{width:100%;aspect-ratio:16/10;border-radius:16px;background:var(--deep2);display:block;touch-action:none}
+.game .side{display:grid;gap:14px}
+.score{font-family:"Inter Tight";font-size:52px;font-weight:800;line-height:1}
+.score small{font-size:16px;font-weight:500;color:var(--mute);display:block;margin-top:6px;font-family:Inter,sans-serif}
+@media(max-width:760px){.game{grid-template-columns:1fr}}
+
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+label span{display:flex;justify-content:space-between}
+label output{font-weight:700}
+input[type=range]{width:100%;accent-color:light-dark(var(--deep),var(--mint));height:28px}
+.finding{font-family:"Inter Tight";font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15}
+.finding em{font-style:normal;color:var(--coral)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.4em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:flex;height:18px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i s{background:light-dark(var(--deep),var(--mint))}
+.bar i u{background:var(--coral)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:light-dark(var(--deep),var(--mint))}
+.key span+span::before{background:var(--coral)}
+
+textarea{width:100%;min-height:150px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:12px;padding:12px}
+.stats b{display:block;font-family:"Inter Tight";font-size:26px}
+.stats span{font-size:13px;color:var(--mute)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{background:var(--lime);color:var(--deep2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:150px;border-radius:16px;overflow:hidden}
+.pal button{border-radius:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:10px 4px;font-size:13px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.note{font-size:14px;color:var(--mute)}
+
+.flow h2{margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.step{padding:0 18px 0 0;position:relative}
+.step i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--deep);color:#fff;font-style:normal;font-family:"Inter Tight";font-weight:800;font-size:20px;position:relative;z-index:1}
+.step::before{content:"";position:absolute;top:25px;left:52px;right:0;height:3px;background:var(--line)}
+.step:last-child::before{display:none}
+.step h3{margin:16px 0 8px}
+.step p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:22px}.step{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px}.step::before{display:none}.step h3{margin:4px 0}.step p{grid-column:2}}
+
+.ecc{background:var(--deep);color:#fff}
+.ecc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ecc p{color:var(--lime);font-size:17px;margin-top:16px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff22;border-radius:18px;overflow:hidden}
+.nums div{background:var(--deep);padding:24px 18px}
+.nums b{display:block;font-family:"Inter Tight";font-size:clamp(34px,4.5vw,56px);color:var(--lime)}
+.nums span{font-size:14px}
+.ecc code{background:#ffffff1a;padding:2px 7px;border-radius:6px;font-size:14px}
+.ecc small{display:block;margin-top:14px;font-size:13px;opacity:.75}
+@media(max-width:820px){.ecc .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--deep2);color:#ffffffcc;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+.float{animation:fl 6s ease-in-out infinite}
+.float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal"><div class="wrap">
+  <b>Claude</b>
+  <div class="scroll">
+    <a href="#capacidades">Capacidades</a>
+    <a href="#demos">Demos</a>
+    <a href="#proceso">Cómo trabajo</a>
+    <a href="#ecc">ECC</a>
+  </div>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Lo que puedo hacer por ti</h1>
+    <p>Programo, diseño, analizo datos, escribo, investigo y automatizo. Esta página la hice yo, y todo lo de abajo funciona de verdad.</p>
+    <div class="cta">
+      <a href="#demos">Probar las demos</a>
+      <a href="#capacidades">Ver capacidades</a>
+    </div>
+  </div>
+
+  <svg viewBox="0 0 640 470" role="img" aria-label="Ilustración: una laptop con código, rodeada de ventanas flotantes con una gráfica, un juego, un documento y una paleta de colores">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a5a4d"/><stop offset="1" stop-color="#00463c"/></linearGradient>
+      <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2b25"/><stop offset="1" stop-color="#06201b"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1ec"/><stop offset="1" stop-color="#b9cbc2"/></linearGradient>
+    </defs>
+    <circle cx="330" cy="250" r="210" fill="url(#sky)"/>
+    <circle cx="330" cy="250" r="150" fill="#0d6455" opacity=".45"/>
+    <g stroke="#e6f5c8" stroke-width="2" stroke-dasharray="4 7" fill="none" opacity=".55">
+      <path d="M200 120 Q260 170 300 230"/><path d="M500 110 Q440 170 400 230"/>
+      <path d="M120 300 Q200 300 250 300"/><path d="M560 300 Q480 300 420 300"/>
+    </g>
+    <ellipse cx="330" cy="452" rx="220" ry="14" fill="#002a23" opacity=".6"/>
+    <path d="M178 240 Q178 226 192 226 H468 Q482 226 482 240 V410 H178 Z" fill="#1a2e2a"/>
+    <rect x="192" y="240" width="276" height="160" rx="6" fill="url(#scr)"/>
+    <g font-family="ui-monospace,monospace" font-size="11">
+      <text x="206" y="262" fill="#7fd8b5">function</text><text x="266" y="262" fill="#e6f5c8">crear(idea) {</text>
+      <text x="220" y="282" fill="#ff6f59">const</text><text x="258" y="282" fill="#e6f5c8">plan = pensar(idea)</text>
+      <text x="220" y="302" fill="#ff6f59">const</text><text x="258" y="302" fill="#e6f5c8">código = escribir(plan)</text>
+      <text x="220" y="322" fill="#7fd8b5">probar</text><text x="262" y="322" fill="#e6f5c8">(código)</text>
+      <text x="220" y="342" fill="#7fd8b5">return</text><text x="264" y="342" fill="#e6f5c8">publicar(código)</text>
+      <text x="206" y="362" fill="#e6f5c8">}</text>
+      <rect x="216" y="372" width="8" height="14" fill="#e6f5c8"/>
+    </g>
+    <path d="M140 410 H520 L548 438 Q550 446 540 446 H120 Q110 446 112 438 Z" fill="url(#metal)"/>
+    <path d="M296 410 H364 L360 420 H300 Z" fill="#9fb3aa"/>
+    <g class="float">
+      <rect x="40" y="40" width="190" height="130" rx="14" fill="#ffffff"/>
+      <rect x="40" y="40" width="190" height="26" rx="14" fill="#e6f5c8"/><rect x="40" y="56" width="190" height="10" fill="#e6f5c8"/>
+      <circle cx="56" cy="53" r="4" fill="#ff6f59"/><circle cx="70" cy="53" r="4" fill="#00463c"/>
+      <rect x="62" y="122" width="22" height="34" rx="3" fill="#7fd8b5"/>
+      <rect x="94" y="104" width="22" height="52" rx="3" fill="#00463c"/>
+      <rect x="126" y="114" width="22" height="42" rx="3" fill="#7fd8b5"/>
+      <rect x="158" y="84" width="22" height="72" rx="3" fill="#00463c"/>
+      <rect x="190" y="94" width="22" height="62" rx="3" fill="#ff6f59"/>
+      <path d="M62 156 H214" stroke="#0f211d" stroke-width="2"/>
+    </g>
+    <g class="float d2">
+      <rect x="430" y="30" width="180" height="140" rx="14" fill="#06201b" stroke="#7fd8b5" stroke-width="2"/>
+      <circle cx="470" cy="70" r="5" fill="#e6f5c8"/><circle cx="520" cy="96" r="5" fill="#e6f5c8"/><circle cx="575" cy="64" r="6" fill="#ff6f59"/>
+      <path d="M496 152 h40 q6 0 6 -6 v-6 q0 -6 -6 -6 h-40 q-6 0 -6 6 v6 q0 6 6 6z" fill="#7fd8b5"/>
+      <circle cx="506" cy="142" r="3" fill="#06201b"/><circle cx="526" cy="142" r="3" fill="#06201b"/>
+    </g>
+    <g class="float d3">
+      <g transform="rotate(-6 74 305)">
+        <rect x="14" y="230" width="120" height="150" rx="10" fill="#ffffff"/>
+        <rect x="30" y="250" width="70" height="10" rx="3" fill="#00463c"/>
+        <g fill="#c9dbd2"><rect x="30" y="272" width="88" height="6" rx="3"/><rect x="30" y="286" width="80" height="6" rx="3"/>
+        <rect x="30" y="300" width="88" height="6" rx="3"/><rect x="30" y="314" width="60" height="6" rx="3"/></g>
+        <rect x="30" y="334" width="88" height="26" rx="4" fill="#e6f5c8"/>
+      </g>
+    </g>
+    <g class="float">
+      <rect x="520" y="250" width="110" height="120" rx="14" fill="#ffffff"/>
+      <rect x="534" y="264" width="82" height="20" rx="5" fill="#00463c"/>
+      <rect x="534" y="290" width="82" height="20" rx="5" fill="#7fd8b5"/>
+      <rect x="534" y="316" width="82" height="20" rx="5" fill="#e6f5c8"/>
+      <rect x="534" y="342" width="82" height="16" rx="5" fill="#ff6f59"/>
+    </g>
+  </svg>
+</div></header>
+
+<section class="strip band" aria-label="Resumen">
+  <div class="wrap">
+    <div><b>Código</b><span>Webs, apps, scripts y juegos</span></div>
+    <div><b>Datos</b><span>Análisis, gráficas y tablas</span></div>
+    <div><b>Textos</b><span>Escribo, resumo y traduzco</span></div>
+    <div><b>Tareas</b><span>Automatizo y publico</span></div>
+  </div>
+</section>
+
+<section id="capacidades" class="caps band"><div class="wrap">
+  <div class="intro">
+    <h2>Todo lo que hago, en un solo lugar</h2>
+    <p>Trabajo en tu código, tus archivos y tus herramientas conectadas. Puedo correr comandos, probar lo que hago en un navegador real y entregarte un link listo para compartir.</p>
+  </div>
+  <div class="grid" id="capGrid"></div>
+</div></section>
+
+<section id="demos" class="demos band"><div class="wrap">
+  <h2>Pruébalo tú mismo</h2>
+  <p class="lead">Cuatro demos hechas para esta página. No son capturas ni videos: tócalas y funcionan.</p>
+
+  <div class="dgrid">
+    <article class="demo wide">
+      <span class="tag">Juegos</span>
+      <div class="game">
+        <canvas id="cv" width="800" height="500" tabindex="0" aria-label="Minijuego: atrapa las estrellas lima con la barra y esquiva las coral"></canvas>
+        <div class="side">
+          <h3>Atrapa las ideas</h3>
+          <p>Mueve la barra con el dedo, el mouse o las flechas. Las estrellas lima suman puntos y las coral te quitan una vida.</p>
+          <div class="score"><span id="sc">0</span><small id="st">Récord: 0 · 3 vidas</small></div>
+          <div class="row"><button id="play">Jugar</button></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="demo">
+      <span class="tag">Análisis de datos</span>
+      <h3>Calculadora de ahorro</h3>
+      <label for="mes"><span>Ahorro mensual <output id="oMes"></output></span><input type="range" id="mes" min="20" max="1000" step="10" value="150"></label>
+      <label for="anos"><span>Años <output id="oAnos"></output></span><input type="range" id="anos" min="1" max="20" value="8"></label>
+      <label for="tasa"><span>Rendimiento anual <output id="oTasa"></output></span><input type="range" id="tasa" min="0" max="12" step="0.5" value="6"></label>
+      <p class="finding" id="fnd"></p>
+      <div class="key"><span>Lo que tú pones</span><span>Lo que generan los intereses</span></div>
+      <div class="bars" id="bars"></div>
+      <p class="note">Interés compuesto mensual. Es un ejemplo, no un consejo financiero.</p>
+    </article>
+
+    <article class="demo">
+      <span class="tag">Escritura y lenguaje</span>
+      <h3>Analizador de texto</h3>
+      <textarea id="txt" aria-label="Texto a analizar">Escribe o pega aquí cualquier texto. Cuento palabras, oraciones y el tiempo de lectura, y te muestro las palabras que más repites. Es una muestra pequeña de lo que hago con textos: resumir, corregir, traducir y reescribir con otro tono.</textarea>
+      <div class="stats">
+        <div><b id="nW">0</b><span>palabras</span></div>
+        <div><b id="nC">0</b><span>caracteres</span></div>
+        <div><b id="nS">0</b><span>oraciones</span></div>
+        <div><b id="nT">0</b><span>lectura</span></div>
+      </div>
+      <p class="note">Palabras más repetidas</p>
+      <div class="words" id="top"></div>
+    </article>
+
+    <article class="demo wide">
+      <span class="tag">Diseño</span>
+      <h3>Generador de paletas</h3>
+      <div class="row">
+        <label for="hue" style="flex:1 1 220px"><span>Tono base <output id="oHue"></output></span><input type="range" id="hue" min="0" max="359" value="165"></label>
+        <button id="rnd">Paleta al azar</button>
+      </div>
+      <div class="pal" id="pal"></div>
+      <p class="note" id="pnote">Toca un color para copiar su código.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="proceso" class="flow band"><div class="wrap">
+  <h2>Cómo trabajo en una tarea</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="ecc" class="ecc band"><div class="wrap">
+  <div>
+    <h2>Con ECC, tengo más herramientas</h2>
+    <p>En este proyecto instalamos ECC, un paquete de agentes y skills para Claude Code. Añade revisores especializados, planificadores y recetas para programar con un método: planear, probar, implementar, revisar y verificar.</p>
+    <p>Por ejemplo: <code>/ecc:plan</code>, <code>/ecc:code-review</code>, <code>/ecc:seo</code>.</p>
+  </div>
+  <div>
+    <div class="nums">
+      <div><b>72</b><span>agentes</span></div>
+      <div><b>329</b><span>skills</span></div>
+      <div><b>99</b><span>comandos</span></div>
+    </div>
+    <small>Cifras según el README de ECC 2.2.3.</small>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Hecho por Claude, de principio a fin.</span>
+  <a href="#capacidades">Volver arriba</a>
+</div></footer>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ic = {
+  code:'<rect x="4" y="8" width="44" height="34" rx="6" fill="#00463c"/><path d="M18 20l-6 5 6 5M34 20l6 5-6 5M28 17l-4 16" stroke="#e6f5c8" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  web:'<rect x="4" y="6" width="44" height="40" rx="6" fill="#e6f5c8"/><rect x="4" y="6" width="44" height="10" rx="5" fill="#00463c"/><rect x="10" y="22" width="16" height="18" rx="3" fill="#ff6f59"/><rect x="30" y="22" width="12" height="6" rx="2" fill="#7fd8b5"/><rect x="30" y="32" width="12" height="8" rx="2" fill="#7fd8b5"/>',
+  data:'<rect x="6" y="28" width="8" height="18" rx="2" fill="#7fd8b5"/><rect x="18" y="18" width="8" height="28" rx="2" fill="#00463c"/><rect x="30" y="24" width="8" height="22" rx="2" fill="#7fd8b5"/><rect x="42" y="8" width="8" height="38" rx="2" fill="#ff6f59"/>',
+  write:'<rect x="8" y="4" width="34" height="44" rx="5" fill="#e6f5c8"/><rect x="14" y="12" width="20" height="4" rx="2" fill="#00463c"/><rect x="14" y="22" width="22" height="3" rx="1.5" fill="#7fd8b5"/><rect x="14" y="29" width="18" height="3" rx="1.5" fill="#7fd8b5"/><path d="M30 44l14-14 4 4-14 14h-4z" fill="#ff6f59"/>',
+  search:'<circle cx="22" cy="22" r="14" fill="#e6f5c8" stroke="#00463c" stroke-width="5"/><path d="M32 32l13 13" stroke="#00463c" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="18" r="4" fill="#fff"/>',
+  docs:'<rect x="4" y="10" width="26" height="34" rx="4" fill="#00463c"/><rect x="14" y="6" width="26" height="34" rx="4" fill="#7fd8b5"/><rect x="24" y="14" width="24" height="32" rx="4" fill="#ff6f59"/><rect x="29" y="22" width="14" height="3" rx="1.5" fill="#fff"/><rect x="29" y="29" width="10" height="3" rx="1.5" fill="#fff"/>',
+  auto:'<circle cx="26" cy="26" r="20" fill="#e6f5c8"/><path d="M26 12v14l9 7" stroke="#00463c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="26" r="3" fill="#ff6f59"/>',
+  game:'<rect x="4" y="14" width="44" height="26" rx="13" fill="#00463c"/><path d="M14 27h10M19 22v10" stroke="#e6f5c8" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="24" r="3" fill="#ff6f59"/><circle cx="40" cy="30" r="3" fill="#7fd8b5"/>'
+};
+const caps = [
+  ['code','Programar','Escribo, depuro y mejoro código en casi cualquier lenguaje, dentro de tu propio proyecto.',['JavaScript, Python, Go, Rust, Swift y más','Arreglo errores y builds rotos','Escribo pruebas y reviso código']],
+  ['web','Sitios y apps','Construyo páginas, tiendas, portafolios y apps completas, y las publico con un link.',['Diseño que se adapta al celular','Animaciones e interacción','Publicación en Vercel o Netlify']],
+  ['data','Analizar datos','Leo hojas de cálculo y CSV, encuentro lo importante y lo convierto en gráficas claras.',['Tablas y fórmulas','Dashboards interactivos','Limpieza de datos']],
+  ['write','Escribir','Redacto, corrijo, resumo y traduzco con el tono que necesites.',['Correos, artículos y guiones','Traducción entre idiomas','Textos para redes y anuncios']],
+  ['search','Investigar','Busco en la web, comparo fuentes y te entrego un informe con citas.',['Comparación de opciones','Estudios de mercado','Resúmenes de documentos largos']],
+  ['docs','Documentos','Creo y edito archivos reales listos para usar.',['Word, Excel y PowerPoint','Leo y uno PDFs','Presentaciones con diseño']],
+  ['auto','Automatizar','Hago el trabajo repetitivo por ti y lo dejo programado.',['Tareas que se repiten solas','Commits, ramas y pull requests','Scripts y flujos de trabajo']],
+  ['game','Juegos e ideas','Creo juegos originales, simuladores y explicaciones interactivas.',['Juegos en el navegador','Visualizaciones que se mueven','Herramientas a tu medida']]
+];
+$('capGrid').innerHTML = caps.map(([k,t,d,l]) => `<div class="cap"><svg viewBox="0 0 52 52" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const steps = [
+  ['Entiendo','Leo tu pedido, tu código y tus archivos antes de tocar nada.'],
+  ['Planeo','Divido el trabajo en pasos y elijo el camino más simple.'],
+  ['Construyo','Escribo el código, el diseño o el documento.'],
+  ['Pruebo','Lo corro, lo veo en un navegador real y corrijo lo que falle.'],
+  ['Entrego','Te doy el resultado: un link, un archivo o un commit.']
+];
+$('steps').innerHTML = steps.map(([t,d],i) => `<div class="step"><i>${i+1}</i><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const money = n => '$' + Math.round(n).toLocaleString('es-MX');
+function savings(){
+  const m = +$('mes').value, y = +$('anos').value, r = +$('tasa').value;
+  $('oMes').textContent = money(m); $('oAnos').textContent = y; $('oTasa').textContent = r + '%';
+  const rows = []; let bal = 0;
+  for (let k = 1; k <= 12*y; k++){ bal = bal*(1 + r/1200) + m; if (k%12===0) rows.push([k/12, m*k, bal]); }
+  const last = rows[rows.length-1], max = last[2];
+  $('fnd').innerHTML = `En ${y} ${y===1?'año':'años'} tendrías <em>${money(last[2])}</em>, y ${money(last[2]-last[1])} serían intereses.`;
+  const step = Math.ceil(rows.length/10);
+  const show = rows.filter((_,i) => i%step===step-1 || i===rows.length-1);
+  $('bars').innerHTML = show.map(([yr,put,b]) => `<div class="bar"><span>Año ${yr}</span><i><s style="width:${put/max*100}%"></s><u style="width:${(b-put)/max*100}%"></u></i><b>${money(b)}</b></div>`).join('');
+}
+['mes','anos','tasa'].forEach(id => $(id).addEventListener('input', savings));
+savings();
+
+const stop = new Set('de la que el en y a los se del las un por con no una su para es al lo como más o pero sus le ya fue este ha si porque esta son entre cuando muy sin sobre también me hasta hay donde quien desde todo nos durante todos uno les ni contra otros ese eso ante ellos e esto mí antes algunos qué unos yo otro otras otra él tanto esa estos mucho quienes nada muchos cual poco ella estar estas algunas algo nosotros mi mis tú te ti tu tus ellas the and of to in is it you that aquí cualquier'.split(' '));
+function analyze(){
+  const s = $('txt').value;
+  const w = s.toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
+  $('nW').textContent = w.length;
+  $('nC').textContent = s.length;
+  $('nS').textContent = (s.match(/[^.!?]+[.!?]+/g) || (s.trim() ? [s] : [])).length;
+  const min = w.length/200;
+  $('nT').textContent = !w.length ? '0 s' : min < 1 ? Math.max(1, Math.round(min*60)) + ' s' : Math.round(min) + ' min';
+  const f = {};
+  w.forEach(x => { if (x.length > 2 && !stop.has(x)) f[x] = (f[x]||0) + 1; });
+  const top = Object.entries(f).sort((a,b) => b[1]-a[1]).slice(0,8);
+  $('top').innerHTML = top.length ? top.map(([x,c]) => `<span>${esc(x)} · ${c}</span>`).join('') : '<span>Escribe algo</span>';
+}
+$('txt').addEventListener('input', analyze);
+analyze();
+
+function hsl2hex(h,s,l){
+  s/=100; l/=100;
+  const k = n => (n + h/30) % 12, a = s*Math.min(l,1-l);
+  const f = n => l - a*Math.max(-1, Math.min(k(n)-3, Math.min(9-k(n), 1)));
+  return '#' + [f(0),f(8),f(4)].map(x => Math.round(x*255).toString(16).padStart(2,'0')).join('');
+}
+function palette(){
+  const h = +$('hue').value;
+  $('oHue').textContent = h + '°';
+  const cols = [[h,70,16],[h,55,34],[(h+20)%360,45,62],[(h+40)%360,60,88],[(h+180)%360,90,64]].map(([a,b,c]) => [hsl2hex(a,b,c), c]);
+  $('pal').innerHTML = cols.map(([hex,l]) => `<button style="background:${hex};color:${l>55?'#0f211d':'#ffffff'}" data-hex="${hex}" aria-label="Copiar ${hex}">${hex}</button>`).join('');
+}
+$('hue').addEventListener('input', palette);
+$('rnd').addEventListener('click', () => { $('hue').value = Math.floor(Math.random()*360); palette(); });
+$('pal').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.hex); $('pnote').textContent = 'Copiado: ' + b.dataset.hex; }
+  catch { $('pnote').textContent = 'Código: ' + b.dataset.hex + ' (cópialo a mano)'; }
+});
+palette();
+
+const cv = $('cv'), cx = cv.getContext('2d'), W = cv.width, H = cv.height;
+const G = {on:false, x:W/2, items:[], score:0, lives:3, best:0, t:0, keys:{}};
+try { G.best = +localStorage.getItem('claude-best') || 0; } catch {}
+const status = () => { $('sc').textContent = G.score; $('st').textContent = `Récord: ${G.best} · ${G.lives} ${G.lives===1?'vida':'vidas'}`; };
+status();
+function star(x,y,r,c){
+  cx.fillStyle = c; cx.beginPath();
+  for (let i = 0; i < 10; i++){ const a = Math.PI/5*i - Math.PI/2, rr = i%2 ? r*.45 : r; cx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); }
+  cx.closePath(); cx.fill();
+}
+function drawPaddle(){
+  const y = H-46;
+  cx.fillStyle = '#7fd8b5';
+  cx.beginPath(); cx.roundRect(G.x-60, y, 120, 30, 15); cx.fill();
+  cx.fillStyle = '#06201b';
+  cx.beginPath(); cx.arc(G.x-18, y+15, 5, 0, 7); cx.fill();
+  cx.beginPath(); cx.arc(G.x+18, y+15, 5, 0, 7); cx.fill();
+}
+function bg(){
+  cx.fillStyle = '#06201b'; cx.fillRect(0,0,W,H);
+  cx.fillStyle = '#1d5a4c';
+  for (let i = 0; i < 40; i++) cx.fillRect((i*197)%W, (i*113 + G.t*.3*(1+i%3))%H, 2, 2);
+}
+function frame(){
+  G.t++;
+  if (G.keys.ArrowLeft) G.x -= 11;
+  if (G.keys.ArrowRight) G.x += 11;
+  G.x = Math.max(60, Math.min(W-60, G.x));
+  const speed = 3 + G.score/15;
+  if (G.t % Math.max(18, 42 - G.score) === 0) G.items.push({x:30+Math.random()*(W-60), y:-20, bad:Math.random()<.28, r:16+Math.random()*8});
+  bg();
+  G.items.forEach(o => {
+    o.y += speed * (o.bad ? 1.15 : 1);
+    if (o.y > H-60 && o.y < H-20 && Math.abs(o.x-G.x) < 70){
+      o.hit = true;
+      if (o.bad) G.lives--; else G.score++;
+      if (G.score > G.best){ G.best = G.score; try { localStorage.setItem('claude-best', G.best); } catch {} }
+      status();
+    }
+    star(o.x, o.y, o.r, o.bad ? '#ff6f59' : '#e6f5c8');
+  });
+  G.items = G.items.filter(o => !o.hit && o.y < H+30);
+  drawPaddle();
+  if (G.lives <= 0){ G.on = false; over(); return; }
+  if (G.on) raf = requestAnimationFrame(frame);
+}
+function over(){
+  bg(); drawPaddle();
+  cx.fillStyle = '#e6f5c8'; cx.textAlign = 'center';
+  cx.font = '800 56px "Inter Tight", sans-serif'; cx.fillText('Fin del juego', W/2, H/2-10);
+  cx.font = '500 26px Inter, sans-serif'; cx.fillText(`Atrapaste ${G.score} ${G.score===1?'idea':'ideas'}`, W/2, H/2+34);
+  $('play').textContent = 'Jugar otra vez';
+}
+function intro(){
+  bg(); drawPaddle();
+  star(W/2-80, H/2-40, 26, '#e6f5c8'); star(W/2, H/2-60, 20, '#e6f5c8'); star(W/2+80, H/2-30, 24, '#ff6f59');
+  cx.fillStyle = '#e6f5c8'; cx.textAlign = 'center';
+  cx.font = '600 26px Inter, sans-serif'; cx.fillText('Toca Jugar para empezar', W/2, H/2+50);
+}
+intro();
+let raf = 0;
+$('play').addEventListener('click', () => {
+  cancelAnimationFrame(raf);
+  Object.assign(G, {on:true, items:[], score:0, lives:3, t:0});
+  status(); $('play').textContent = 'Reiniciar'; cv.focus({preventScroll:true});
+  raf = requestAnimationFrame(frame);
+});
+const move = e => { const r = cv.getBoundingClientRect(); G.x = (e.clientX - r.left) / r.width * W; };
+cv.addEventListener('pointermove', move);
+cv.addEventListener('pointerdown', move);
+addEventListener('keydown', e => { if (G.on && (e.key==='ArrowLeft'||e.key==='ArrowRight')){ G.keys[e.key] = true; e.preventDefault(); } });
+addEventListener('keyup', e => { G.keys[e.key] = false; });
+}
+</script>
+</body>
+</html>
